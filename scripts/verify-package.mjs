@@ -29,7 +29,7 @@ try {
   assert(xml.includes(`version="${manifest.version}"`));
   const definitions = ts.createSourceFile(
     'definitions.ts',
-    readFileSync('.upstream/packages/native-ui-core/src/native/definitions.ts', 'utf8'),
+    readFileSync('node_modules/@webview-native-ui/engine/dist/controls/definitions.d.ts', 'utf8'),
     ts.ScriptTarget.Latest,
     true,
   );
@@ -114,6 +114,10 @@ try {
     metafile: true,
     logLevel: 'silent',
   });
+  for (const entry of ['controls/startup.js', 'integration/index.js']) {
+    const modules = Object.keys(adapterBuild.metafile.inputs).filter((path) => path.endsWith(`@webview-native-ui/engine/dist/${entry}`));
+    assert.equal(modules.length, 1, `Expected one shared Engine module for ${entry}`);
+  }
   const integrations = Object.keys(adapterBuild.metafile.inputs).filter((path) => path.endsWith('native-integration/index.js'));
   assert.equal(integrations.length, 1, 'The public integration entry must use the adapter integration module');
   assert(
