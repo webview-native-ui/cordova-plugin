@@ -1,4 +1,4 @@
-import type { NativeUIPlugin } from '../shared/core/native/definitions.js';
+import type { NativeUIPlugin } from '@webview-native-ui/engine/controls';
 import type { PluginListenerHandle } from '../shared/core/host.js';
 import type { DynamicColorPlugin } from '../shared/dynamic-colors.js';
 
